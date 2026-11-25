@@ -1,0 +1,297 @@
+name,labels,serving,kcal,carb,protein,fat
+쌀밥,White rice,1공기(210g),310,68,6,1
+잡곡밥,Ogok-bap,1공기(210g),325,68,8,2
+현미밥,,1공기(210g),320,67,7,2
+볶음밥,Fried rice|Chahan|Yangzhou fried rice|Hokkien fried rice|Thai fried rice|American fried rice|Arroz chaufa,1인분(350g),600,88,16,20
+김치볶음밥,Kimchi fried rice,1인분(350g),570,85,15,19
+비빔밥,Bibimbap,1그릇(450g),600,90,20,17
+돌솥비빔밥,,1그릇(500g),660,98,21,20
+김밥,Gimbap,1줄(230g),420,64,13,12
+참치김밥,,1줄(250g),490,64,18,18
+주먹밥,Onigiri,1개(110g),190,37,5,2
+오므라이스,Omurice|Khai yat sai,1인분(400g),680,90,20,26
+카레라이스,Japanese curry|Hayashi rice,1인분(450g),640,100,16,19
+덮밥,Oyakodon|Takikomi gohan|Kamameshi,1인분(450g),640,92,28,17
+규동(소고기덮밥),Gyūdon,1인분(430g),700,92,26,25
+제육덮밥,,1인분(450g),720,95,28,25
+회덮밥,Tekkadon|Poke,1그릇(450g),540,82,28,11
+콩나물국밥,,1그릇(700g),430,73,19,7
+돼지국밥,,1그릇(750g),600,71,38,18
+죽,Congee|Teochew porridge|Zosui,1그릇(400g),240,46,7,3
+전복죽,,1그릇(400g),270,45,12,5
+팥죽,Hong dou tang,1그릇(400g),340,66,13,3
+호박죽,Mashed pumpkin,1그릇(400g),250,53,5,2
+약식,Yaksik,1조각(100g),255,52,4,4
+김치찌개,Kimchi-jjigae,1인분(400g),250,12,19,14
+된장찌개,Doenjang-jjigae,1인분(400g),170,14,14,7
+순두부찌개,Sundubu-jjigae,1인분(400g),210,9,16,12
+부대찌개,Budae jjigae,1인분(500g),490,39,24,26
+청국장찌개,,1인분(400g),220,16,18,9
+찌개,Jjigae,1인분(400g),220,14,16,11
+전골,Jeongol|Sinseollo,1인분(450g),290,18,25,13
+곱창전골,Gopchang-jeongol,1인분(450g),440,20,31,26
+감자탕,Gamja-tang|Pork Bones,1인분(600g),480,25,37,26
+해장국,Haejang-guk,1그릇(600g),330,18,28,16
+설렁탕,Seolleongtang,1그릇(600g),330,24,31,12
+갈비탕,Galbi-tang,1그릇(600g),430,17,34,25
+삼계탕,Samgye-tang,1그릇(900g),880,52,83,38
+추어탕,Chueo-tang,1그릇(500g),300,23,25,12
+매운탕,Maeun-tang,1인분(500g),240,12,34,6
+오리탕,Ori-tang,1인분(500g),410,13,33,25
+닭볶음탕,Dak-bokkeum-tang,1인분(400g),460,24,40,23
+미역국,Miyeok-guk,1그릇(300g),90,4,8,5
+국,Guk,1그릇(300g),80,7,7,3
+육개장,,1그릇(600g),300,18,27,13
+소고기무국,,1그릇(300g),110,5,11,5
+콩나물국,,1그릇(300g),45,5,4,1
+북엇국,,1그릇(300g),110,4,15,4
+떡국,Tteokguk|Zōni,1그릇(600g),510,86,20,9
+만둣국,Mandu-guk,1그릇(600g),460,52,24,17
+수제비,,1그릇(600g),440,82,14,6
+칼국수,Kal-guksu|Banmian,1그릇(700g),500,90,19,7
+잔치국수,Janchi-guksu|Misua,1그릇(600g),430,78,16,6
+비빔국수,,1그릇(450g),530,96,15,9
+막국수,Mak-guksu,1그릇(500g),500,90,17,8
+냉면,Naengmyeon,1그릇(600g),480,88,18,6
+비빔냉면,,1그릇(500g),560,104,17,9
+콩국수,,1그릇(600g),530,74,26,14
+짜장면,Zhajiangmian,1그릇(600g),780,124,22,22
+짬뽕,Champon,1그릇(800g),680,94,36,18
+라면,Ramen|Chinese noodles,1그릇(550g),510,79,11,17
+일본라멘,Lamian,1그릇(650g),620,72,30,24
+우동,Udon|Hōtō,1그릇(600g),430,78,15,6
+볶음우동,Yaki udon|Yakisoba,1인분(400g),550,79,18,18
+메밀소바,Okinawa soba,1인분(400g),400,74,17,4
+쌀국수,Pho|Bún bò Huế|Boat noodles|Beef noodle soup|Mixian,1그릇(600g),450,65,26,10
+팟타이,Pad thai,1인분(350g),590,78,22,21
+볶음면,Chow mein|Lo mein|Shanghai fried noodles|Phat si-io|Drunken noodles|Char kway teow|Beef chow fun,1인분(400g),600,80,20,22
+마라탕,Hot pot|Shuizhu,1그릇(600g),650,48,36,35
+마라샹궈,,1인분(400g),700,40,36,44
+탄탄면,Dandan noodles,1그릇(500g),650,74,25,28
+완탕면,Wonton noodles,1그릇(550g),420,56,22,12
+도토리묵국수,Acorn noodle soup,1그릇(500g),300,60,6,4
+잡채,Japchae,1접시(200g),290,46,7,9
+떡볶이,,1인분(300g),450,90,10,6
+로제떡볶이,,1인분(350g),610,91,15,21
+라볶이,,1인분(450g),640,112,16,14
+순대,Sundae|Moronga|Black pudding,1인분(200g),350,44,13,13
+어묵탕(오뎅),Oden|Fish ball,1인분(350g),220,22,18,7
+모둠튀김,Tempura|Pakora|Fried eggplant,1인분(150g),380,38,10,21
+김말이튀김,,3개(120g),290,38,5,13
+새우튀김,Fried shrimp|Scampi,4개(120g),300,23,17,16
+오징어튀김,,1인분(120g),300,24,17,15
+고로케,Korokke|Croquette,1개(90g),220,24,5,12
+콘도그(핫도그),Corn dog|Hamdog|Pigs in a blanket,1개(110g),310,32,9,16
+만두,Dumpling|Jiaozi|Wonton|Khinkali|Pierogi|Manti,5개(180g),370,42,16,15
+딤섬,Dim sum|Shumai|Har gow|Xiaolongbao,5개(160g),320,36,15,13
+왕만두,Baozi|Nikuman|Bánh bao|Cha siu bao,1개(130g),280,40,10,9
+찐빵(호빵),Hoppang|Manjū,1개(100g),270,54,7,3
+불고기,Bulgogi,1인분(200g),370,16,32,19
+소갈비찜,Galbi-jjim,1인분(250g),500,20,36,30
+돼지갈비,,1인분(250g),560,20,41,35
+떡갈비,,1인분(200g),460,20,30,29
+삼겹살구이,Siu yuk,1인분(200g),660,0,35,58
+목살구이,,1인분(200g),480,0,40,36
+소고기구이,Yakiniku|Carne asada,1인분(200g),500,2,46,34
+닭갈비,Dak-galbi,1인분(300g),430,27,37,19
+제육볶음,,1인분(250g),450,20,32,27
+찜닭,,1인분(400g),480,42,40,17
+족발,Jokbal|Schweinshaxe,1인분(250g),560,5,58,34
+보쌈,Bossam,1인분(250g),580,6,49,40
+곱창구이,Horumonyaki|Motsunabe,1인분(200g),560,3,28,48
+막창구이,Makchang,1인분(200g),580,3,28,50
+돈가스,Tonkatsu|Schnitzel|Kotlet schabowy|Escalope,1인분(200g),540,30,32,32
+가츠동,Katsudon,1그릇(500g),850,105,36,31
+치킨까스,,1인분(200g),500,32,33,26
+탕수육,Sweet and sour pork,1인분(250g),590,62,26,26
+깐풍기,Orange chicken|Sesame chicken|Kung Pao chicken,1인분(250g),540,38,34,28
+마파두부,Mapo doufu,1인분(250g),290,12,20,18
+토마토달걀볶음,Stir-fried tomato and scrambled eggs,1인분(250g),240,11,14,16
+양장피,Liangpi,1인분(250g),370,44,18,14
+북경오리,Peking duck,1인분(200g),540,12,38,38
+동파육,Red braised pork belly|Kakuni|Thịt kho tàu,1인분(200g),600,12,27,50
+후라이드치킨,Fried chicken|Crispy fried chicken|Hot chicken,2조각(200g),540,20,42,32
+양념치킨,Buffalo wing|Swiss wing,2조각(220g),600,40,40,31
+치킨너겟,Chicken nugget|Chicken fingers|Prawn ball,6개(110g),300,18,17,18
+닭강정,,1인분(200g),520,48,30,23
+닭꼬치,Yakitori|Satay|Kai yang|Shish taouk,2꼬치(140g),270,12,28,12
+닭가슴살,White cut chicken,1덩이(100g),110,0,24,1
+훈제오리,,1인분(150g),420,3,26,34
+장조림,Soy egg,1접시(60g),90,4,13,2
+소시지,Sausage|Bratwurst|Kielbasa|Breakfast sausage|Merguez,2개(100g),290,3,13,25
+베이컨,,4장(40g),185,1,13,14
+햄,Jamón|Prosciutto|Jamón serrano|Jamón ibérico|Spam musubi,2장(50g),110,2,9,8
+계란찜,Gyeran-jjim|Chinese steamed eggs|Chawanmushi,1인분(150g),140,3,11,9
+계란말이,,1인분(120g),190,4,13,14
+계란프라이,,1개(50g),95,1,6,7
+삶은 달걀,Tea egg|Deviled egg,1개(50g),75,1,6,5
+오믈렛,Omelette|Enormous Omelet Sandwich,1인분(150g),260,3,17,20
+두부조림,Agedashi dōfu,1인분(150g),180,8,13,11
+두부,Hiyayakko|Burmese tofu|Tofu skin roll,반모(150g),120,4,12,6
+두부김치,,1인분(300g),280,14,21,16
+김치전,Kimchi-buchimgae,1장(200g),340,46,9,13
+파전,Pajeon|Okonomiyaki|Cong you bing,1장(250g),460,55,15,20
+감자전,Rösti,1장(200g),300,44,5,11
+빈대떡,,1장(200g),400,38,18,20
+고등어구이,,1토막(120g),260,0,25,18
+연어구이,Finnan haddie,1토막(150g),300,0,32,18
+생선구이,Fried fish|Ikan goreng|Kipper,1토막(120g),200,2,26,9
+아귀찜,Agwi-jjim,1인분(300g),190,18,24,2
+낙지볶음,Octopus,1인분(250g),230,20,25,5
+산낙지,San-nakji,1인분(150g),110,4,21,1
+오징어볶음,Squid,1인분(250g),260,20,28,7
+생선회,Yusheng,1인분(200g),220,1,42,5
+초밥,Sushi,10개(300g),480,78,24,8
+장어구이,Unagi,1인분(150g),400,10,28,27
+명란젓,Pollock roe,1접시(30g),40,1,7,1
+조개찜,Steamed clams|Clams casino,1인분(200g),150,6,25,3
+새우구이,White boiled shrimp|Garlic butter shrimp,1인분(150g),150,1,31,2
+게찜,Chilli crab|Black pepper crab,1인분(200g),200,7,30,6
+배추김치,Kimchi,1접시(50g),20,4,1,0
+백김치,Baek-kimchi|Pao cai,1접시(50g),15,3,1,0
+동치미,Dongchimi|Nabak-kimchi,1그릇(150g),20,4,1,0
+깍두기,,1접시(50g),20,4,1,0
+나물,Namul|Chwinamul,1접시(80g),60,5,3,3
+콩나물무침,Soybean sprout,1접시(70g),40,4,3,2
+시금치나물,,1접시(70g),50,4,3,3
+구절판,Gujeolpan,1인분(250g),300,32,18,11
+피클,Pickled cucumber|Tsukemono,1접시(50g),15,3,0,0
+감자조림,Nikujaga|Salt potatoes,1인분(150g),160,28,4,4
+멸치볶음,,1접시(30g),85,6,9,3
+번데기,Beondegi,1컵(100g),150,4,16,8
+떡,Tteok|Nian gao|Mochi|Suman,1인분(100g),230,51,4,1
+찹쌀떡,Chapssal-tteok,1개(60g),150,32,3,1
+경단,Dango|Tangyuan|Jian dui,3개(90g),210,45,4,2
+송편,,5개(120g),270,54,5,4
+호떡,Hotteok,1개(90g),260,42,5,8
+붕어빵,Bungeo-ppang|Taiyaki|Imagawayaki,1개(80g),185,36,5,2
+계란빵,Gyeran-ppang,1개(120g),280,34,11,11
+타코야키,Takoyaki,8개(160g),310,36,12,13
+탕후루,Tanghulu,1꼬치(120g),160,39,1,0
+팥빙수,Shaved ice|Kakigōri|Shave ice|Halo-halo|Ais kacang,1인분(400g),450,90,10,6
+초코파이,Choco pie,1개(39g),170,26,2,6
+샤부샤부,Shabu-shabu|Instant-boiled mutton,1인분(400g),360,20,36,15
+스키야키,Sukiyaki,1인분(400g),520,27,34,30
+미소된장국,Miso soup|Suimono,1그릇(200g),45,5,3,1
+낫토,Nattō,1팩(50g),95,6,8,5
+도시락,Bento|Osechi,1개(450g),690,94,27,23
+피자,Pepperoni|New York-style pizza|Neapolitan pizza|Chicago-style pizza|California-style pizza|New Haven-style pizza|St. Louis-style pizza|Detroit-style pizza|Pizza bagel,2조각(220g),580,68,25,23
+햄버거,Hamburger|Buffalo burger|Patty|Patty melt|Afghani burger,1개(220g),530,44,27,27
+치즈버거,Cheeseburger|Ciabatta Bacon Cheeseburger|Luther Burger|Jucy Lucy|Chili burger,1개(230g),590,44,31,32
+치킨버거,Chicken sandwich|Double Down,1개(220g),560,50,27,28
+베지버거,Veggie burger,1개(200g),400,48,18,15
+미국식 핫도그,Hot dog|Chicago-style hot dog|Chili dog|Cheese dog|Sonoran hot dog|Bagel dog|Dodger Dog,1개(130g),350,30,13,20
+샌드위치,Sandwich|Club sandwich|BLT|Ham and cheese sandwich|Cheese sandwich|Tuna fish sandwich|Melt sandwich|Denver sandwich|Sausage sandwich|"Bacon,1개(200g),430,42,20,20
+서브 샌드위치,Submarine sandwich|Cheesesteak|Cuban sandwich|Po' boy|Muffuletta|Steak sandwich,1개(250g),510,54,28,20
+토스트 샌드위치,Monte Cristo sandwich|Reuben sandwich|Breakfast sandwich|Roast beef sandwich,1개(200g),480,42,25,23
+땅콩버터잼 샌드위치,Peanut butter and jelly sandwich,1개(110g),380,50,13,15
+프렌치토스트,French toast,2장(150g),370,42,13,17
+감자튀김,Cheese fries|Potato wedges|Home fries|Carne asada fries,1인분(120g),370,46,4,18
+구운감자,Baked potato|Potato skins,1개(200g),190,42,5,0
+매시드포테이토,Mashed potato|Aligot,1인분(200g),220,34,4,8
+어니언링,Onion ring,1인분(100g),330,37,4,18
+치즈스틱,Mozzarella sticks,4개(110g),350,28,15,20
+토마토스파게티,Spaghetti,1인분(400g),560,92,19,13
+까르보나라,Carbonara,1인분(400g),750,82,27,35
+알리오올리오,Spaghetti aglio e olio,1인분(350g),600,80,16,24
+봉골레파스타,Spaghetti alle vongole,1인분(380g),550,78,24,15
+라자냐,Lasagne|Pastitsio,1인분(300g),430,38,25,20
+리소토,Risotto,1인분(350g),480,65,13,18
+파에야,Paella|Arròs negre,1인분(350g),500,66,25,14
+필라프,Pilaf|Jambalaya|Spanish rice|Jollof rice,1인분(350g),520,78,17,15
+맥앤치즈,Macaroni and cheese|Macaroni salad,1인분(250g),450,46,18,22
+스테이크,Steak Diane|London broil|Delmonico steak|Surf and turf|Roast beef,1인분(200g),500,1,48,33
+함박스테이크,Salisbury steak|Meatloaf|Swiss steak,1인분(200g),460,18,30,30
+미트볼,Meatball|Köttbullar|Kofta|Beef ball,6개(150g),320,14,20,20
+그라탱,Gratin dauphinois|Moussaka|Tartiflette,1인분(250g),390,30,14,24
+스튜,Beef bourguignon|Goulash|Brunswick stew|Beef Stroganoff|Oxtail stew,1그릇(350g),390,22,32,19
+크림수프,Clam chowder|Bisque|Chowder|Corn chowder|Vichyssoise,1그릇(250g),240,21,8,14
+양파수프,French onion soup,1그릇(300g),260,26,11,12
+야채수프,Minestrone|Gazpacho|Cabbage soup|Borscht|Leek soup,1그릇(300g),120,19,5,3
+달걀탕,Egg drop soup|Tomato and egg soup,1그릇(300g),100,7,7,5
+똠얌꿍,Tom yum,1그릇(350g),190,12,20,7
+월남쌈,Gỏi cuốn,4개(250g),280,42,15,6
+짜조(스프링롤),Chả giò,4개(120g),310,27,10,18
+반쎄오,Bánh xèo,1장(250g),440,44,18,22
+나시고렝,,1인분(350g),610,83,20,22
+커리,Chicken curry|Butter chicken|Rogan josh|Massaman curry|Red curry|Green curry|Mutton curry,1인분(300g),420,16,27,28
+비리야니,Hyderabadi biryani,1인분(350g),560,74,24,19
+탄두리치킨,Tandoori chicken|Chicken karahi,2조각(200g),300,6,42,12
+사모사,Samosa|Empanada|Pirozhki|Fried pie,2개(120g),340,38,7,18
+케밥,Shawarma|Gyro|Shashlik|Souvlaki,1인분(250g),510,42,31,24
+팔라펠,Falafel,5개(100g),320,32,13,17
+후무스,Hummus|Baba ghanoush,1접시(100g),190,15,7,12
+타코,Taco|Tostada|Al pastor,2개(200g),410,36,20,21
+부리토,Burrito|Mission burrito|Breakfast burrito|Chimichanga|Wrap,1개(280g),590,68,27,23
+케사디아,Quesadilla,1인분(180g),500,38,23,28
+나초,Nachos|Totopo|Chips and dip,1인분(150g),500,50,13,28
+엔칠라다,Enchilada,2개(250g),430,36,22,22
+파히타,Fajita,1인분(300g),450,40,31,18
+샐러드,Garden salad|Greek salad|Cobb salad|Caprese salad|Salade niçoise|Waldorf salad|Fattoush|Seven-layer salad,1인분(200g),180,12,8,12
+닭가슴살 샐러드,,1인분(300g),300,14,28,15
+감자샐러드,Potato salad,1인분(150g),220,24,3,12
+파스타샐러드,Pasta salad,1인분(200g),320,40,9,14
+코울슬로,Coleslaw,1인분(100g),150,13,1,10
+세비체,Ceviche|Aguachile,1인분(200g),170,12,25,3
+피시앤칩스,Finger steaks,1인분(350g),780,75,34,38
+에그베네딕트,Eggs Benedict|Huevos rancheros|Shakshouka,1인분(250g),480,28,23,31
+키슈,Quiche|Pot pie,1조각(150g),390,25,13,27
+팬케이크,Pancake|Pannenkoek|Palatschinke,3장(150g),370,58,9,11
+와플,Waffle|Chicken and waffles,1개(100g),300,37,7,14
+크레페,Crêpe,1개(120g),270,38,8,10
+시리얼(뮤즐리),Muesli,1그릇(60g),225,40,6,5
+식빵토스트,Milk toast|Sandwich loaf|Kaya toast,2장(80g),220,40,7,3
+호밀빵,Rye bread,2장(80g),205,39,7,2
+바게트,Bolillo,1/3개(90g),250,51,8,1
+크루아상,Pastry|Kouign-amann,1개(60g),240,27,5,13
+뺑오쇼콜라,Pain au chocolat,1개(70g),290,32,6,15
+베이글,,1개(100g),270,53,10,2
+마늘빵,,2조각(80g),280,35,7,12
+단팥빵,Anpan,1개(100g),290,54,8,4
+소보로빵,,1개(90g),330,50,8,11
+크림빵,,1개(100g),300,46,7,10
+멜론빵,Melonpan,1개(90g),320,52,7,9
+카레빵,Curry bread,1개(100g),320,35,7,17
+시나몬롤,Cinnamon roll|Chelsea bun|Bear claw,1개(100g),370,54,6,15
+도넛,Doughnut|Boston cream doughnut|Maple bacon donut|Cronut|Beignet|Berliner|Krofne,1개(60g),255,30,4,14
+츄러스,Churro|Youtiao,1개(60g),230,28,3,12
+카스텔라,Castella|Pound cake|Madeleine|Angel food cake,1조각(80g),270,42,6,9
+케이크,Shortcake|Chantilly cake|Red velvet cake|Coconut cake|Sachertorte|Black Forest gateau|Tres leches cake,1조각(110g),370,45,5,19
+치즈케이크,Cheesecake,1조각(110g),360,30,7,24
+초콜릿케이크,Devil's food cake|German chocolate cake|Petit gâteau|Mississippi mud pie,1조각(110g),400,52,5,20
+롤케이크,Swiss roll|Yule log,1조각(80g),270,38,4,12
+머핀/컵케이크,Cupcake|Poppyseed muffin|Popover,1개(90g),330,45,5,15
+브라우니,Chocolate brownie|Blondie|Fudge,1개(60g),250,33,3,12
+쿠키,Chocolate chip cookie|Peanut butter cookie|Snickerdoodle|Butter cookie|Corn cookie,2개(40g),195,26,2,9
+마카롱,Macaron,2개(40g),175,22,3,9
+슈크림/에클레어,Éclair|Profiterole|Croquembouche,1개(80g),260,24,5,16
+타르트,Tart|Pastel de nata|Tarte Tatin,1개(80g),240,28,4,12
+애플파이,Apple pie|Cherry pie|Blueberry pie|Apple strudel|Apple crisp|Cobbler,1조각(125g),310,43,3,14
+호박파이,Pumpkin pie|Sweet potato pie|Pecan pie,1조각(130g),330,42,6,16
+티라미수,Trifle|Icebox cake|Mille-feuille,1조각(110g),320,30,6,20
+푸딩,Crème brûlée|Crème caramel|Flan|Panna cotta|Mango pudding|Chocolate pudding|Banana pudding,1개(110g),190,23,5,9
+아이스크림,Frozen yogurt|Fried ice cream|Kulfi,1컵(100g),205,24,4,11
+아이스크림 선데,Sundae|Banana split|Parfait|Knickerbocker glory,1개(200g),400,52,7,19
+스모어,S'more|Rice Krispies Treats,1개(30g),120,20,1,4
+젤리,Jelly bean|Jello salad,1봉(50g),165,40,1,0
+초콜릿,Candied almonds,1개(30g),160,18,2,9
+바클라바,Baklava|Kanafeh,2조각(80g),340,40,5,18
+월병,Mooncake,1개(90g),360,50,6,15
+단백질바,Protein bar,1개(60g),220,22,20,6
+삶은 옥수수,Elote,1개(180g),190,38,6,2
+콘치즈,Creamed corn,1인분(150g),250,27,8,13
+고구마,,1개(150g),195,46,2,0
+감자,,1개(150g),110,25,3,0
+사과,,1개(250g),130,33,1,0
+바나나,,1개(120g),107,27,1,0
+귤,,2개(180g),80,19,1,0
+포도,,1송이(200g),135,34,1,0
+딸기,,10개(150g),52,12,1,0
+수박,,1조각(300g),93,22,2,0
+우유,,1컵(200ml),130,10,6,7
+두유,,1팩(190ml),125,12,7,5
+요거트,Raita|Cacık|Tarator,1개(100g),95,13,4,3
+아메리카노,,1잔(355ml),8,1,1,0
+카페라떼,,1잔(355ml),180,15,10,9
+콜라,,1캔(355ml),145,36,0,0
+오렌지주스,,1컵(200ml),90,21,1,0
