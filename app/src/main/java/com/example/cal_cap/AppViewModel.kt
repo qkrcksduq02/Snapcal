@@ -163,14 +163,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         screen = Screen.RESULT
     }
 
-    /** 저장. 사진 한 장에 음식이 여러 개면 같은 사진을 공유하는 기록 여러 건이 된다. */
+    /** 저장. 음식마다 기록 한 건이 되고, 사진은 찍은 음식인 첫 번째 기록에만 붙인다. */
     fun saveDraft() {
         val d = draft ?: return
         if (d.items.isEmpty()) return
         db.save(d.items.mapIndexed { i, item ->
             DietRecord(
                 id = if (i == 0) d.recordId else 0,
-                date = d.date, meal = d.meal, food = item.food, amount = item.amount, photo = d.photo,
+                date = d.date, meal = d.meal, food = item.food, amount = item.amount,
+                photo = if (i == 0) d.photo else null,
             )
         })
         version++

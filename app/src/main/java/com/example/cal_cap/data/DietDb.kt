@@ -25,7 +25,7 @@ data class DietRecord(
     val fat get() = food.fat * amount
 }
 
-class DietDb(context: Context) : SQLiteOpenHelper(context, "diet.db", null, 1) {
+class DietDb(context: Context) : SQLiteOpenHelper(context, "diet.db", null, 2) {
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
@@ -45,7 +45,13 @@ class DietDb(context: Context) : SQLiteOpenHelper(context, "diet.db", null, 1) {
         db.execSQL("CREATE INDEX idx_record_date ON record(date)")
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        // 버전 1은 함께 추가한 음식에도 같은 사진을 붙였다. 먼저 저장된 음식에만 남긴다.
+        if (oldVersion < 2) db.execSQL(
+            """UPDATE record SET photo = NULL WHERE photo IS NOT NULL
+               AND id NOT IN (SELECT MIN(id) FROM record WHERE photo IS NOT NULL GROUP BY photo)"""
+        )
+    }
 
     /** 여러 건을 한 번에 저장한다. id 가 0이면 추가, 아니면 수정한다. */
     fun save(records: List<DietRecord>) {
