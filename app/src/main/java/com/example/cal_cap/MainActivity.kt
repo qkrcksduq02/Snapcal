@@ -17,8 +17,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import com.example.cal_cap.ui.CalendarScreen
@@ -56,7 +62,19 @@ private fun App(vm: AppViewModel) {
     // 처음 실행이면 정보 입력부터, 결과 화면에서는 아래 메뉴를 숨긴다.
     val showTabs = profile != null && vm.screen != Screen.RESULT
 
+    val snackbar = remember { SnackbarHostState() }
+    LaunchedEffect(vm.notice) {
+        val n = vm.notice ?: return@LaunchedEffect
+        val result = snackbar.showSnackbar(
+            n.text,
+            actionLabel = if (n.deleted != null) "실행 취소" else null,
+            duration = if (n.deleted != null) SnackbarDuration.Long else SnackbarDuration.Short,
+        )
+        vm.noticeDone(n, undo = result == SnackbarResult.ActionPerformed)
+    }
+
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = {
             if (showTabs) NavigationBar {
                 tabs.forEach { tab ->
@@ -81,7 +99,7 @@ private fun App(vm: AppViewModel) {
                 if (vm.screen == Screen.RESULT) vm.cancelDraft() else vm.screen = Screen.HOME
             }
             when (vm.screen) {
-                Screen.HOME -> HomeScreen(vm, profile.goal)
+                Screen.HOME -> HomeScreen(vm, profile)
                 Screen.CALENDAR -> CalendarScreen(vm, profile.goal)
                 Screen.CAMERA -> CameraScreen(vm)
                 Screen.STATS -> StatsScreen(vm, profile.goal)

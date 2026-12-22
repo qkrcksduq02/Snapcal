@@ -53,18 +53,7 @@ class DietDb(context: Context) : SQLiteOpenHelper(context, "diet.db", null, 1) {
         db.beginTransaction()
         try {
             for (r in records) {
-                val values = ContentValues().apply {
-                    put("date", r.date.toString())
-                    put("meal", r.meal.name)
-                    put("name", r.food.name)
-                    put("serving", r.food.serving)
-                    put("kcal", r.food.kcal)
-                    put("carb", r.food.carb)
-                    put("protein", r.food.protein)
-                    put("fat", r.food.fat)
-                    put("amount", r.amount)
-                    put("photo", r.photo)
-                }
+                val values = values(r)
                 if (r.id == 0L) db.insertOrThrow("record", null, values)
                 else db.update("record", values, "id = ?", arrayOf(r.id.toString()))
             }
@@ -73,6 +62,38 @@ class DietDb(context: Context) : SQLiteOpenHelper(context, "diet.db", null, 1) {
             db.endTransaction()
         }
     }
+
+    /** 방금 삭제한 기록을 같은 번호로 되살린다. */
+    fun restore(r: DietRecord) {
+        writableDatabase.insertOrThrow("record", null, values(r).apply { put("id", r.id) })
+    }
+
+    private fun values(r: DietRecord) = ContentValues().apply {
+        put("date", r.date.toString())
+        put("meal", r.meal.name)
+        put("name", r.food.name)
+        put("serving", r.food.serving)
+        put("kcal", r.food.kcal)
+        put("carb", r.food.carb)
+        put("protein", r.food.protein)
+        put("fat", r.food.fat)
+        put("amount", r.amount)
+        put("photo", r.photo)
+    }
+
+    /** since 이후 자주 먹은 음식. 횟수가 같으면 최근에 먹은 것이 먼저이고, 영양값은 마지막 기록의 것이다. */
+    fun frequentFoods(since: LocalDate, limit: Int): List<Food> =
+        readableDatabase.rawQuery(
+            """SELECT name, serving, kcal, carb, protein, fat, MAX(id) AS last, COUNT(*) AS times
+               FROM record WHERE date >= ? GROUP BY name ORDER BY times DESC, last DESC LIMIT $limit""",
+            arrayOf(since.toString())
+        ).use { c ->
+            buildList {
+                while (c.moveToNext()) add(
+                    Food(c.getString(0), c.getString(1), c.getDouble(2), c.getDouble(3), c.getDouble(4), c.getDouble(5))
+                )
+            }
+        }
 
     fun delete(id: Long) {
         writableDatabase.delete("record", "id = ?", arrayOf(id.toString()))
@@ -98,6 +119,12 @@ class DietDb(context: Context) : SQLiteOpenHelper(context, "diet.db", null, 1) {
                     )
                 )
             }
+        }
+
+    /** 기록이 하나라도 있는 날짜들 */
+    fun recordedDates(): Set<LocalDate> =
+        readableDatabase.query(true, "record", arrayOf("date"), null, null, null, null, null, null).use { c ->
+            buildSet { while (c.moveToNext()) add(LocalDate.parse(c.getString(0))) }
         }
 
     fun isPhotoUsed(photo: String): Boolean =

@@ -20,6 +20,8 @@ import com.example.cal_cap.data.Meal
 import com.example.cal_cap.data.PhotoStore
 import com.example.cal_cap.data.Profile
 import com.example.cal_cap.data.ProfileStore
+import com.example.cal_cap.data.streak
+import com.example.cal_cap.ui.kcalText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -29,6 +31,9 @@ import java.time.LocalDate
 import java.time.LocalTime
 
 enum class Screen { HOME, CALENDAR, CAMERA, STATS, SETTINGS, RESULT }
+
+/** 화면 아래에 잠깐 띄우는 안내. deleted 가 있으면 '실행 취소'로 되살릴 수 있다. */
+class Notice(val text: String, val deleted: DietRecord? = null)
 
 data class DraftItem(val food: Food, val amount: Double = 1.0)
 
@@ -70,6 +75,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var version by mutableIntStateOf(0)
         private set
 
+    var notice by mutableStateOf<Notice?>(null)
+        private set
+
     init {
         // 저장 전에 앱이 강제 종료되어 남은 사진을 지운다.
         photos.names().filterNot { db.isPhotoUsed(it) }.forEach { photos.delete(it) }
@@ -79,6 +87,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private var analysis: Job? = null
 
     fun records(from: LocalDate, to: LocalDate = from) = db.between(from, to)
+
+    fun streak(today: LocalDate): Int = streak(db.recordedDates(), today)
+
+    /** 최근 30일 동안 자주 먹은 음식. 목록에 있는 음식은 목록의 최신 영양값을 쓴다. */
+    fun frequentFoods(): List<Food> =
+        db.frequentFoods(LocalDate.now().minusDays(30), 6).map { foodList.findByName(it.name) ?: it }
 
     fun saveProfile(p: Profile) {
         profileStore.save(p)
@@ -97,6 +111,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** 사진 없이 검색으로 기록 */
     fun startWithoutPhoto() = openDraft(Draft(LocalDate.now(), captureMeal), Screen.HOME)
+
+    /** 달력에서 고른 날짜에 기록. 아직 비어 있는 첫 끼니를 골라 둔다. */
+    fun startOn(date: LocalDate) {
+        val used = db.between(date, date).map { it.meal }
+        val meal = Meal.entries.firstOrNull { it !in used } ?: Meal.SNACK
+        openDraft(Draft(date, meal), Screen.CALENDAR)
+    }
 
     private fun startAnalysis(load: () -> Bitmap?) {
         val d = Draft(LocalDate.now(), captureMeal).apply { analyzing = true }
@@ -136,6 +157,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun openDraft(d: Draft, from: Screen) {
+        showNotice(null) // 안내가 저장 버튼을 가리지 않게 한다.
         draft = d
         returnTo = from
         screen = Screen.RESULT
@@ -152,7 +174,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             )
         })
         version++
+        val first = d.items.first().food.name
+        val names = if (d.items.size > 1) "$first 외 ${d.items.size - 1}개" else first
+        val kcal = kcalText(d.items.sumOf { it.food.kcal * it.amount })
         closeDraft()
+        showNotice(Notice("$names, $kcal ${if (d.isEdit) "수정했어요" else "기록했어요"}"))
     }
 
     fun cancelDraft() {
@@ -169,8 +195,26 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun delete(record: DietRecord) {
         db.delete(record.id)
-        record.photo?.let { if (!db.isPhotoUsed(it)) photos.delete(it) }
         version++
+        showNotice(Notice("${record.food.name} 기록을 삭제했어요", record))
+    }
+
+    /** 새 안내를 띄우고 이전 안내를 마무리한다. */
+    private fun showNotice(new: Notice?) {
+        val old = notice
+        notice = new
+        // 되돌릴 기회가 지났으므로 남은 사진을 지운다.
+        old?.deleted?.photo?.let { if (!db.isPhotoUsed(it)) photos.delete(it) }
+    }
+
+    /** 안내가 사라졌을 때 화면에서 부른다. */
+    fun noticeDone(n: Notice, undo: Boolean) {
+        if (notice !== n) return
+        if (undo && n.deleted != null) {
+            db.restore(n.deleted)
+            version++
+        }
+        showNotice(null)
     }
 
     override fun onCleared() {

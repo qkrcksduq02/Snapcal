@@ -24,6 +24,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -41,6 +42,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -50,12 +53,15 @@ import com.example.cal_cap.DraftItem
 import com.example.cal_cap.data.Food
 import com.example.cal_cap.data.FoodList
 import com.example.cal_cap.data.Meal
+import com.example.cal_cap.data.quantityText
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.roundToInt
 
-private val amounts = listOf(0.5, 1.0, 1.5, 2.0, 3.0)
+private val amounts = listOf(0.5, 1.0, 2.0, 3.0) // 한 번에 고르는 양
+private const val STEP = 0.25 // −/+ 로 조절하는 양
+private const val MAX_AMOUNT = 10.0
 private const val ADD = -1 // 검색 창을 '추가' 용도로 열었음을 뜻한다.
 
 @Composable
@@ -72,14 +78,16 @@ fun MealChips(selected: Meal, onSelect: (Meal) -> Unit) {
 fun ResultScreen(vm: AppViewModel, draft: Draft) {
     val context = LocalContext.current
     // 검색 창: null 이면 닫힘, ADD 면 추가, 0 이상이면 그 번호의 음식을 교체
-    var searchFor by rememberSaveable { mutableStateOf<Int?>(null) }
+    // 사진 없이 새로 기록할 때는 바로 검색 창을 연다.
+    val manual = !draft.isEdit && draft.photo == null && !draft.analyzing
+    var searchFor by rememberSaveable { mutableStateOf(if (manual && draft.items.isEmpty()) ADD else null) }
 
     Column(Modifier.fillMaxSize()) {
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            ScreenTitle(if (draft.isEdit) "기록 수정" else "인식 결과")
+            ScreenTitle(if (draft.isEdit) "기록 수정" else if (manual) "음식 기록" else "인식 결과")
 
             draft.photo?.let {
                 Photo(vm.photos.file(it), Modifier.fillMaxWidth().height(220.dp).clip(RoundedCornerShape(16.dp)))
@@ -164,6 +172,7 @@ fun ResultScreen(vm: AppViewModel, draft: Draft) {
     searchFor?.let { target ->
         SearchDialog(
             foodList = vm.foodList,
+            frequent = remember(vm.version) { vm.frequentFoods() },
             onPick = { food ->
                 if (target == ADD) draft.items.add(DraftItem(food))
                 else draft.items[target] = draft.items[target].copy(food = food)
@@ -172,6 +181,13 @@ fun ResultScreen(vm: AppViewModel, draft: Draft) {
             onDismiss = { searchFor = null },
         )
     }
+}
+
+private fun sourceText(source: String): String? = when (source) {
+    "식약처" -> "영양 정보: 식약처 식품영양성분 DB"
+    "식약처 제품평균" -> "영양 정보: 식약처 DB의 비슷한 제품 평균"
+    "추정" -> "영양 정보: 식약처 자료가 없어 추정한 값"
+    else -> null // 직접 입력했거나 이미 저장한 기록
 }
 
 private fun percent(score: Float): String {
@@ -205,18 +221,41 @@ private fun ItemCard(item: DraftItem, onAmount: (Double) -> Unit, onChange: () -
                 color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Bold,
             )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                FilledTonalIconButton(
+                    onClick = { onAmount((item.amount - STEP).coerceAtLeast(STEP)) },
+                    enabled = item.amount > STEP,
+                ) { Text("−", Modifier.semantics { contentDescription = "양 줄이기" }, style = MaterialTheme.typography.titleLarge) }
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(amountText(item.amount), fontWeight = FontWeight.Bold)
+                    food.quantityText(item.amount)?.let {
+                        Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                FilledTonalIconButton(
+                    onClick = { onAmount((item.amount + STEP).coerceAtMost(MAX_AMOUNT)) },
+                    enabled = item.amount < MAX_AMOUNT,
+                ) { Text("+", Modifier.semantics { contentDescription = "양 늘리기" }, style = MaterialTheme.typography.titleLarge) }
+            }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 amounts.forEach {
                     FilterChip(selected = item.amount == it, onClick = { onAmount(it) }, label = { Text(amountText(it)) })
                 }
             }
             Macros(food.carb * item.amount, food.protein * item.amount, food.fat * item.amount)
+            sourceText(food.source)?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun SearchDialog(foodList: FoodList, onPick: (Food) -> Unit, onDismiss: () -> Unit) {
+private fun SearchDialog(foodList: FoodList, frequent: List<Food>, onPick: (Food) -> Unit, onDismiss: () -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     var custom by rememberSaveable { mutableStateOf(false) }
     if (custom) {
@@ -240,22 +279,40 @@ private fun SearchDialog(foodList: FoodList, onPick: (Food) -> Unit, onDismiss: 
                     Text("목록에 없는 음식이에요. 직접 입력해 주세요.", Modifier.padding(vertical = 16.dp))
                 }
                 LazyColumn(Modifier.heightIn(max = 320.dp)) {
-                    items(result) { food ->
-                        Row(
-                            Modifier.fillMaxWidth().clickable { onPick(food) }.padding(vertical = 12.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                        ) {
-                            Text("${food.name} · ${food.serving}", Modifier.weight(1f))
-                            Text(kcalText(food.kcal))
-                        }
-                        HorizontalDivider()
+                    if (query.isBlank() && frequent.isNotEmpty()) {
+                        item { ListHeader("자주 먹은 음식") }
+                        items(frequent) { FoodRow(it, onPick) }
+                        item { ListHeader("전체 음식") }
                     }
+                    items(result) { FoodRow(it, onPick) }
                 }
             }
         },
         confirmButton = { TextButton(onClick = { custom = true }) { Text("직접 입력") } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("닫기") } },
     )
+}
+
+@Composable
+private fun ListHeader(text: String) {
+    Text(
+        text,
+        Modifier.padding(top = 16.dp, bottom = 4.dp),
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.primary,
+    )
+}
+
+@Composable
+private fun FoodRow(food: Food, onPick: (Food) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clickable { onPick(food) }.padding(vertical = 12.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text("${food.name} · ${food.serving}", Modifier.weight(1f))
+        Text(kcalText(food.kcal))
+    }
+    HorizontalDivider()
 }
 
 @Composable

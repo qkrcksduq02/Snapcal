@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -101,9 +102,14 @@ fun CalendarScreen(vm: AppViewModel, goal: Int) {
                 }
             }
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("${selected.monthValue}월 ${selected.dayOfMonth}일", fontWeight = FontWeight.Bold)
-            Text("총 ${kcalText(records.sumOf { it.kcal })}", fontWeight = FontWeight.Bold)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("${selected.monthValue}월 ${selected.dayOfMonth}일", fontWeight = FontWeight.Bold)
+                Text("총 ${kcalText(records.sumOf { it.kcal })}", fontWeight = FontWeight.Bold)
+            }
+            if (selected <= LocalDate.now()) {
+                FilledTonalButton(onClick = { vm.startOn(selected) }) { Text("+ 음식 추가") }
+            }
         }
         if (records.isEmpty()) {
             Text("이날은 기록이 없어요.", color = MaterialTheme.colorScheme.onSurfaceVariant)

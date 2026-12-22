@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.Color
 
 private val Colors = lightColorScheme(
     primary = Green,
+    inversePrimary = GreenLight, // 안내 창의 "실행 취소"
     onPrimary = Color.White,
     primaryContainer = GreenLight,
     onPrimaryContainer = GreenDark,

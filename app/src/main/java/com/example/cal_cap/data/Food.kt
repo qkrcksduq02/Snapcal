@@ -1,6 +1,7 @@
 package com.example.cal_cap.data
 
 import android.content.Context
+import kotlin.math.roundToInt
 
 /** 음식 1인분의 영양 정보 */
 data class Food(
@@ -11,14 +12,23 @@ data class Food(
     val protein: Double,
     val fat: Double,
     val labels: List<String> = emptyList(), // 인식 모델이 쓰는 영어 이름들
+    val source: String = "", // 영양값 출처: 식약처, 식약처 제품평균, 추정
 )
 
-/** assets/foods.csv 에 들어 있는 음식 목록 */
+/** 먹은 양을 무게나 부피로 나타낸다. "1그릇(450g)" 의 1.5인분 → "약 675g". 분량을 모르면 null */
+fun Food.quantityText(amount: Double): String? {
+    val (value, unit) = Regex("""([\d.]+)(g|ml)\)$""").find(serving)?.destructured ?: return null
+    return "약 ${(value.toDouble() * amount).roundToInt()}$unit"
+}
+
+/** assets/foods.csv 에 들어 있는 음식 목록. tools/build_foods.mjs 로 만든다. */
 class FoodList(val foods: List<Food>) {
 
     private val byLabel: Map<String, List<Food>> =
         foods.flatMap { food -> food.labels.map { it to food } }
             .groupBy({ it.first }, { it.second })
+
+    fun findByName(name: String): Food? = foods.find { it.name == name }
 
     fun findByLabel(label: String): List<Food> = byLabel[label].orEmpty()
 
@@ -46,7 +56,8 @@ class FoodList(val foods: List<Food>) {
                     kcal = c[3].toDouble(),
                     carb = c[4].toDouble(),
                     protein = c[5].toDouble(),
-                    fat = c[6].trim().toDouble(),
+                    fat = c[6].toDouble(),
+                    source = c[7].trim(),
                 )
             }.toList()
     }
